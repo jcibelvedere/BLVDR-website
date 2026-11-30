@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep editable translated copy in `src/content/translations.ts` and chapter, project and magazine records in `src/content/data.ts` so all three languages and repeated views share one source.
+- Use file-based content routes with the shared site provider, navigation and footer mounted around the root Outlet so direct page links and RTL language changes remain consistent.
+- Treat all example chapter records as unverified and leave submission controls disabled until the owner chooses a real delivery destination so visitors are not misled and no leads are lost.
+- Preserve mascot pixels using background-connected masking and separate CDN pose pointers so no generative transformation can change the official artwork.

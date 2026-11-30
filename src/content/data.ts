@@ -1,0 +1,20 @@
+import nature from '@/assets/chapter-nature.jpg.asset.json';
+import community from '@/assets/chapter-community.jpg.asset.json';
+import workshop from '@/assets/chapter-workshop.jpg.asset.json';
+import teamPhoto from '@/assets/chapter-team.jpg.asset.json';
+import type { Language, TextKey } from './translations';
+export const photos = { nature:nature.url, community:community.url, workshop:workshop.url, team:teamPhoto.url };
+export const chapterStats = { members:45, projects:20, years:12 };
+export const membershipAge = { min:18, max:40 };
+export const eligibleAge = (age:number) => Number.isInteger(age) && age>=membershipAge.min && age<=membershipAge.max;
+export const projects = [
+ { slug:'belvedere-au-vert', year:2026, theme:'environment' as TextKey, photo:photos.nature, title:{fr:'Belvédère au vert',en:'A greener Belvédère',ar:'بلفيدير أخضر'}, description:{fr:'Redonner vie à nos espaces verts, un geste à la fois. Une journée pour notre parc et notre planète.',en:'Bringing our green spaces to life, one step at a time. A day for our park and our planet.',ar:'نُعيد الحياة إلى مساحاتنا الخضراء خطوة بخطوة. يوم لحديقتنا وكوكبنا.'}, impact:150, metric:{fr:'arbres plantés',en:'trees planted',ar:'شجرة مزروعة'} },
+ { slug:'un-cartable-un-avenir', year:2026, theme:'solidarity' as TextKey, photo:photos.community, title:{fr:'Un cartable, un avenir',en:'A schoolbag, a future',ar:'محفظة ومستقبل'}, description:{fr:'Donner à chaque enfant les moyens d’apprendre. Une rentrée placée sous le signe de la solidarité.',en:'Giving every child the tools to learn. A new school year rooted in community.',ar:'نوفر لكل طفل أدوات التعلم. عودة مدرسية تحت شعار التضامن.'}, impact:200, metric:{fr:'enfants accompagnés',en:'children supported',ar:'طفل مدعوم'} },
+ { slug:'start-up-your-future', year:2026, theme:'entrepreneurship' as TextKey, photo:photos.workshop, title:{fr:'Start up your future',en:'Start up your future',ar:'ابدأ مستقبلك'}, description:{fr:'Des idées, du mentorat et l’audace de se lancer. Accompagner les entrepreneurs de demain.',en:'Ideas, mentoring and the courage to begin. Supporting tomorrow’s entrepreneurs.',ar:'أفكار وإرشاد وجرأة على الانطلاق. ندعم رواد أعمال الغد.'}, impact:35, metric:{fr:'jeunes accompagnés',en:'young people mentored',ar:'شاباً مستفيداً'} },
+ { slug:'paroles-de-jeunes',year:2025,theme:'education' as TextKey,photo:photos.team,title:{fr:'Paroles de jeunes',en:'Young voices',ar:'أصوات الشباب'},description:{fr:'Un espace pour écouter, débattre et faire entendre les idées de notre génération.',en:'A space to listen, debate and amplify the ideas of our generation.',ar:'فضاء للاستماع والنقاش وإيصال أفكار جيلنا.'},impact:60,metric:{fr:'participants',en:'participants',ar:'مشاركاً'}}
+];
+export type Project = (typeof projects)[number];
+export const twins = [ {id:'lyon',city:{fr:'Lyon',en:'Lyon',ar:'ليون'},country:{fr:'France',en:'France',ar:'فرنسا'},flag:'🇫🇷',year:2022,x:486,y:127}, {id:'istanbul',city:{fr:'Istanbul',en:'Istanbul',ar:'إسطنبول'},country:{fr:'Turquie',en:'Türkiye',ar:'تركيا'},flag:'🇹🇷',year:2023,x:550,y:150}, {id:'marrakech',city:{fr:'Marrakech',en:'Marrakech',ar:'مراكش'},country:{fr:'Maroc',en:'Morocco',ar:'المغرب'},flag:'🇲🇦',year:2024,x:441,y:181} ];
+export const issues = [2026,2025,2024,2023,2022,2021].map((year,index)=>({year,theme:`issueTheme${year}` as TextKey,color:index%3===0?'':index%3===1?'gold-cover':'red-cover',tags:['projects','workshops','international','members'] as TextKey[],pdfUrl:null as string|null}));
+export const magazinePages = [ {title:'magazineTitle' as TextKey,body:'magazineIntro' as TextKey,image:photos.team}, {title:'editorLetter' as TextKey,body:'editorBody' as TextKey,image:photos.community}, {title:'impactTitle' as TextKey,body:'projectsIntro' as TextKey,image:photos.nature}, {title:'articleTitle' as TextKey,body:'articleBody' as TextKey,image:photos.workshop}, {title:'twinTitle' as TextKey,body:'congressesBody' as TextKey,image:photos.team}, {title:'shareStory' as TextKey,body:'shareStoryBody' as TextKey,image:photos.community} ];
+export function localized(value: Record<Language,string>, language:Language) {return value[language];}

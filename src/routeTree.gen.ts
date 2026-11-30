@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as InternationalRouteImport } from './routes/international'
+import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as WorkshopsRouteImport } from './routes/workshops'
+import { Route as MagazineIndexRouteImport } from './routes/magazine.index'
+import { Route as MagazineYearRouteImport } from './routes/magazine.$year'
+import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
+import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternationalRoute = InternationalRouteImport.update({
+  id: '/international',
+  path: '/international',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipRoute = MembershipRouteImport.update({
+  id: '/membership',
+  path: '/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkshopsRoute = WorkshopsRouteImport.update({
+  id: '/workshops',
+  path: '/workshops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MagazineIndexRoute = MagazineIndexRouteImport.update({
+  id: '/magazine/',
+  path: '/magazine/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MagazineYearRoute = MagazineYearRouteImport.update({
+  id: '/magazine/$year',
+  path: '/magazine/$year',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/international': typeof InternationalRoute
+  '/membership': typeof MembershipRoute
+  '/workshops': typeof WorkshopsRoute
+  '/magazine/$year': typeof MagazineYearRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/magazine/': typeof MagazineIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/international': typeof InternationalRoute
+  '/membership': typeof MembershipRoute
+  '/workshops': typeof WorkshopsRoute
+  '/magazine/$year': typeof MagazineYearRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/magazine': typeof MagazineIndexRoute
+  '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/international': typeof InternationalRoute
+  '/membership': typeof MembershipRoute
+  '/workshops': typeof WorkshopsRoute
+  '/magazine/$year': typeof MagazineYearRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/magazine/': typeof MagazineIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/international'
+    | '/membership'
+    | '/workshops'
+    | '/magazine/$year'
+    | '/projects/$slug'
+    | '/magazine/'
+    | '/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/international'
+    | '/membership'
+    | '/workshops'
+    | '/magazine/$year'
+    | '/projects/$slug'
+    | '/magazine'
+    | '/projects'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/international'
+    | '/membership'
+    | '/workshops'
+    | '/magazine/$year'
+    | '/projects/$slug'
+    | '/magazine/'
+    | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  InternationalRoute: typeof InternationalRoute
+  MembershipRoute: typeof MembershipRoute
+  WorkshopsRoute: typeof WorkshopsRoute
+  MagazineYearRoute: typeof MagazineYearRoute
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
+  MagazineIndexRoute: typeof MagazineIndexRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/international': {
+      id: '/international'
+      path: '/international'
+      fullPath: '/international'
+      preLoaderRoute: typeof InternationalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership': {
+      id: '/membership'
+      path: '/membership'
+      fullPath: '/membership'
+      preLoaderRoute: typeof MembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workshops': {
+      id: '/workshops'
+      path: '/workshops'
+      fullPath: '/workshops'
+      preLoaderRoute: typeof WorkshopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/magazine/': {
+      id: '/magazine/'
+      path: '/magazine'
+      fullPath: '/magazine/'
+      preLoaderRoute: typeof MagazineIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/magazine/$year': {
+      id: '/magazine/$year'
+      path: '/magazine/$year'
+      fullPath: '/magazine/$year'
+      preLoaderRoute: typeof MagazineYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  InternationalRoute: InternationalRoute,
+  MembershipRoute: MembershipRoute,
+  WorkshopsRoute: WorkshopsRoute,
+  MagazineYearRoute: MagazineYearRoute,
+  ProjectsSlugRoute: ProjectsSlugRoute,
+  MagazineIndexRoute: MagazineIndexRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

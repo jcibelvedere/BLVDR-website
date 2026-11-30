@@ -1,0 +1,5 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Mail, MapPin, Clock } from 'lucide-react';
+import { PageBanner, PendingForm, pageHead, useSite } from '@/components/site';
+export const Route=createFileRoute('/contact')({head:()=>pageHead('Contact','Contactez JCI Belvédère pour une question, un partenariat ou une collaboration à Tunis.'),component:Contact});
+function Contact(){const {t}=useSite();return <><PageBanner tag="contactTag" title="contactTitle" intro="contactIntro" pose="think"/><section className="section"><div className="container-site content-grid"><PendingForm/><div><h2 className="text-3xl mb-6">{t('ourDetails')}</h2><div className="feature-list text-sm"><p className="feature-item"><Mail/>{t('contactEmailPending')}</p><p className="feature-item"><MapPin/>Tunis, Tunisie</p><p className="feature-item"><Clock/><span><b>{t('meeting')}</b><br/>{t('meetingPending')}</span></p></div><iframe title={t('mapTitle')} className="w-full h-72 mt-8 border-2 border-ink rounded-lg" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=10.155%2C36.805%2C10.205%2C36.845&layer=mapnik"/></div></div></section></>}
