@@ -13,6 +13,26 @@ export function HeroFeathers() {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const tokens = getComputedStyle(host);
     const colors = ['--foreground', '--teal-dark', '--teal', '--leaf', '--gold', '--teal-light'].map(token => tokens.getPropertyValue(token).trim());
+    // Cache colored halos once instead of blurring thousands of dots every frame.
+    const glows = new Map(colors.map(color => {
+      const sprite = document.createElement('canvas');
+      sprite.width = 32;
+      sprite.height = 32;
+      const glow = sprite.getContext('2d');
+      if (glow) {
+        glow.fillStyle = color;
+        glow.shadowColor = color;
+        glow.shadowBlur = 7;
+        glow.beginPath();
+        glow.arc(16, 16, 2, 0, Math.PI * 2);
+        glow.fill();
+        glow.shadowBlur = 0;
+        glow.beginPath();
+        glow.arc(16, 16, 1.1, 0, Math.PI * 2);
+        glow.fill();
+      }
+      return [color, sprite] as const;
+    }));
     let particles: Particle[] = [];
     let paths: number[][] = [];
     let width = 0;
@@ -90,8 +110,8 @@ export function HeroFeathers() {
           p.y += p.vy;
         }
       }
-      ctx.lineWidth = 0.5;
-      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 0.85;
+      ctx.globalAlpha = 0.55;
       for (const path of paths) {
         const first = particles[path[0] ?? -1];
         if (!first) continue;
@@ -105,9 +125,10 @@ export function HeroFeathers() {
         ctx.stroke();
       }
       for (const p of particles) {
-        ctx.globalAlpha = motion.matches ? 0.65 : 0.5 + Math.sin(time / 1000 + p.phase) * 0.25;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.radius * 1.5, p.radius * 1.5);
+        ctx.globalAlpha = motion.matches ? 0.9 : 0.78 + Math.sin(time / 1000 + p.phase) * 0.18;
+        const sprite = glows.get(p.color);
+        const size = p.radius * 20;
+        if (sprite) ctx.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
       }
       ctx.globalAlpha = 1;
       if (!motion.matches && visible) frame = requestAnimationFrame(draw);
