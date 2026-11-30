@@ -34,3 +34,4 @@ use the editor.
 - Use file-based content routes with the shared site provider, navigation and footer mounted around the root Outlet so direct page links and RTL language changes remain consistent.
 - Treat all example chapter records as unverified and leave submission controls disabled until the owner chooses a real delivery destination so visitors are not misled and no leads are lost.
 - Preserve mascot pixels using background-connected masking and separate CDN pose pointers so no generative transformation can change the official artwork.
+- Keep hero feather particles in a decorative canvas initialized in an effect with theme-token colors, reduced-motion handling and cleanup; this preserves SSR safety and official mascot pixels.

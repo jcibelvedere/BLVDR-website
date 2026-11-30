@@ -81,6 +81,8 @@
 .wild-button {border:2px solid var(--foreground);box-shadow:3px 3px 0 var(--foreground);font-weight:700;height:46px;border-radius:6px;transition:transform .2s,box-shadow .2s;}
 .wild-button:hover {transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--foreground);}
 .hero-section {position:relative;overflow:hidden;border-bottom:2px solid var(--foreground);}
+.hero-feather-particles {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.48;mask-image:linear-gradient(to right,transparent, var(--foreground) 80%);}
+[dir="rtl"] .hero-feather-particles {mask-image:linear-gradient(to left,transparent,var(--foreground) 80%);}
 .hero-inner {display:grid;grid-template-columns:1.1fr 1fr;min-height:568px;align-items:center;gap:32px;padding-block:44px 48px;position:relative;z-index:2;}
 .trail-tag {display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--foreground);padding:7px 12px;border-radius:5px;background:var(--secondary);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
 .hero-title {font-size:72px;line-height:1.04;margin-block:24px 20px;max-width:600px;}
